@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>School Application Generator | Premium Student Tool</title>
+    <meta name="description" content="Free tool for students to generate well-formatted school applications instantly in English and Hindi.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* === Color Variables for Light & Dark Theme === */
+        :root {
+            /* Light Theme Variables */
+            --bg-gradient: linear-gradient(-45deg, #fbc2eb, #a6c1ee, #84fab0, #8fd3f4);
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --input-bg: rgba(255, 255, 255, 0.6);
+            --input-focus: rgba(255, 255, 255, 0.9);
+            
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --danger: #ef4444;
+            
+            --paper-bg: rgba(255, 255, 255, 0.9);
+            --paper-text: #000000;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables */
+            --bg-gradient: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #082f49);
+            --glass-bg: rgba(15, 23, 42, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --input-bg: rgba(0, 0, 0, 0.3);
+            --input-focus: rgba(15, 23, 42, 0.8);
+            
+            --primary: #818cf8;
+            --primary-hover: #6366f1;
+            --danger: #f87171;
+            
+            --paper-bg: rgba(30, 41, 59, 0.95);
+            --paper-text: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* === Animated Background === */
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            transition: color 0.3s ease;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* === Glassmorphism Utility === */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 16px;
+        }
+
+        /* === Header & Theme Toggle === */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .theme-toggle:hover {
+            background: var(--input-bg);
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: var(--text-main);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* === Form Styles === */
+        .card {
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        input, select, textarea {
+            padding: 14px 16px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+        }
+
+        /* Fix for select options text color in dark mode */
+        option {
+            background-color: var(--paper-bg);
+            color: var(--paper-text);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2);
+            background-color: var(--input-focus);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* === Buttons === */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            flex: 0.4;
+            box-shadow: none;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-border);
+        }
+
+        /* === Output Section === */
+        #output-section {
+            display: none;
+        }
+
+        .paper-wrapper {
+            background: var(--paper-bg);
+            padding: 60px 50px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 25px;
+            position: relative;
+            backdrop-filter: blur(20px);
+        }
+
+        .preview-box {
+            white-space: pre-wrap;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            color: var(--paper-text);
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* === Animations === */
+        .animate-up {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === Modal Styles === */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            padding: 40px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .modal-icon.warning { color: var(--danger); }
+        .modal-icon.success { color: #10b981; }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .modal-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .btn-container { flex-direction: column; }
+            .paper-wrapper { padding: 30px 20px; }
+            .preview-box { font-size: 16px; }
+        }
+
+        @media print {
+            body { background: white !important; color: black !important; animation: none !important; }
+            body * { visibility: hidden; }
+            #output-section, #output-section * { visibility: visible; }
+            #output-section {
+                position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0;
+            }
+            .paper-wrapper {
+                box-shadow: none; border: none; padding: 0; background: transparent !important; backdrop-filter: none;
+            }
+            .preview-box { color: black !important; }
+            .btn-group, .section-title { display: none !important; }
+            @page { margin: 2cm; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="glass-panel animate-up">
+            <button class="theme-toggle" id="themeToggleBtn" aria-label="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <h1><i class="fa-solid fa-pen-nib"></i> App Gen Pro</h1>
+            <h2>Create perfectly formatted school applications instantly</h2>
+            
+            <a href="https://omg10.com/4/10639068" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-top: 15px; padding: 8px 16px; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border-radius: 20px;">
+                <i class="fa-solid fa-bolt" style="color: #fbbf24;"></i> Support Our Work
+            </a>
+            
+        </header>
+
+        <div class="card glass-panel animate-up delay-1">
+            <form id="appForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label class="required">Application Type</label>
+                        <select id="appType" required>
+                            <option value="leave">General Leave Application</option>
+                            <option value="sick">Sick Leave Application</option>
+                            <option value="fee">Fee Concession Application</option>
+                            <option value="tc">Transfer Certificate (TC) Application</option>
+                            <option value="character">Character Certificate Request</option>
+                            <option value="bonafide">Bonafide Certificate Request</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Language</label>
+                        <select id="language" required>
+                            <option value="en">English</option>
+                            <option value="hi">Hindi (हिंदी)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">School Name</label>
+                        <input type="text" id="schoolName" placeholder="e.g. Delhi Public School" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">City</label>
+                        <input type="text" id="city" placeholder="e.g. Patna, Bihar" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Principal's Title</label>
+                        <input type="text" id="principal" value="The Principal">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Student Name</label>
+                        <input type="text" id="studentName" placeholder="Your Full Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Class & Section</label>
+                        <input type="text" id="className" placeholder="e.g. 11th Science" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Roll Number</label>
+                        <input type="text" id="rollNo" placeholder="e.g. 45" required>
+                    </div>
+
+                    <div class="form-group" id="parentGroup">
+                        <label>Parent/Guardian Name</label>
+                        <input type="text" id="parentName" placeholder="Required for Fee/Bonafide">
+                    </div>
+
+                    <div class="form-group" id="daysGroup">
+                        <label class="required">Number of Days</label>
+                        <input type="number" id="days" placeholder="e.g. 2" min="1">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Specific Reason (Optional)</label>
+                        <textarea id="reason" placeholder="Enter specific reason, otherwise a standard template will be used."></textarea>
+                    </div>
+
+                    <div class="form-group full-width btn-container">
+                        <button type="submit" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Document</button>
+                        <button type="button" class="btn btn-danger" onclick="confirmReset()"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="output-section" class="animate-up delay-2">
+            <h3 class="section-title" style="margin-bottom: 20px; text-align: center; font-weight: 600;">
+                <i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Document Generated Successfully
+            </h3>
+            
+            <div class="paper-wrapper glass-panel">
+                <div class="preview-box" id="preview-box"></div>
+            </div>
+            
+            <div class="btn-group glass-panel" style="padding: 20px; border-radius: 12px; background: transparent;">
+                <button class="btn btn-secondary" onclick="copyText()"><i class="fa-regular fa-copy"></i> Copy Text</button>
+                <button class="btn btn-secondary" onclick="downloadTxt()"><i class="fa-solid fa-download"></i> Save as .txt</button>
+                <button class="btn" onclick="window.print()" style="flex: 0 1 auto; padding: 16px 32px;"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Application Generator | All rights reserved.</p>
+        <p style="margin-top: 10px;">
+            <a href="https://omg10.com/4/10639068" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none; font-weight: 600; padding: 5px 10px; border: 1px solid var(--glass-border); border-radius: 8px; background: var(--input-bg);">
+                Sponsored Link <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 12px;"></i>
+            </a>
+        </p>
+    </footer>
+
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-box glass-panel">
+            <div class="modal-icon" id="modalIcon"></div>
+            <h3 class="modal-title" id="modalTitle">Title</h3>
+            <p class="modal-desc" id="modalDesc">Description goes here.</p>
+            <div class="modal-btns" id="modalBtns"></div>
+        </div>
+    </div>
+
+    <script>
+        // === Theme Management ===
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const icon = themeToggleBtn.querySelector('i');
+        
+        // Check local storage for theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+
+        // === Templates Data ===
+        const templates = {
+            en: {
+                leave: `To,\n{principal},\n{schoolName},\n{city}\n\nDate: {date}\n\nSubject: Application for Leave.\n\nRespected Sir/Madam,\n\nWith due respect, I beg to state that I am {studentName}, a student of class {className} in your school. {reasonFallback}. Therefore, I will not be able to attend school for {days} day(s).\n\nKindly grant me leave for {days} day(s). I shall be really thankful to you.\n\nThanking you.\n\nYours obediently,\nName: {studentName}\nClass: {className}\nRoll No: {rollNo}\nParent's Signature: _________________`,
+                sick: `To,\n{principal},\n{schoolName},\n{city}\n\nDate: {date}\n\nSubject: Application for Sick Leave.\n\nRespected Sir/Madam,\n\nWith due respect, I beg to state that I am suffering from {reasonFallbackSick} since last night. I have been advised by the doctor to take rest. Hence, I am unable to attend my classes.\n\nKindly grant me leave for {days} day(s). I shall be highly obliged to you.\n\nThanking you.\n\nYours obediently,\nName: {studentName}\nClass: {className}\nRoll No: {rollNo}\nParent's Signature: _________________`,
+                fee: `To,\n{principal},\n{schoolName},\n{city}\n\nDate: {date}\n\nSubject: Application for Full Fee Concession.\n\nRespected Sir/Madam,\n\nWith due respect, I beg to state that I am a student of class {className} in your school. My father is a daily wage worker and his income is very low. {reasonFallback}. He is not in a position to pay my school fees. \n\nI am a bright student and have always scored good marks in my examinations. I want to continue my studies. \n\nTherefore, I request you to kindly grant me full fee concession so that I can continue my studies. I shall be highly obliged to you.\n\nThanking you.\n\nYours obediently,\nName: {studentName}\nClass: {className}\nRoll No: {rollNo}\nParent's Name: {parentName}`,
+                tc: `To,\n{principal},\n{schoolName},\n{city}\n\nDate: {date}\n\nSubject: Application for Transfer Certificate (TC).\n\nRespected Sir/Madam,\n\nWith due respect, I would like to state that I am {studentName}, a student of class {className} in your school. My father has been transferred to another city. {reasonFallback}. Because of this, my family is shifting, and I will not be able to continue my studies in this school.\n\nI have cleared all my dues and returned all library books. \n\nKindly issue my Transfer Certificate as soon as possible so that I can take admission in a new school without any delay.\n\nThanking you.\n\nYours obediently,\nName: {studentName}\nClass: {className}\nRoll No: {rollNo}\nParent's Signature: _________________`,
+                character: `To,\n{principal},\n{schoolName},\n{city}\n\nDate: {date}\n\nSubject: Request for Character Certificate.\n\nRespected Sir/Madam,\n\nWith due respect, I want to state that I have been a regular student of your school in class {className}. I have passed my final examinations with good grades. \n\nI am applying for further studies and admission to a new institution, for which I need a Character Certificate from the school. {reasonFallback}. I have always maintained good conduct during my time here.\n\nKindly issue me a character certificate at your earliest convenience. I shall be very grateful to you.\n\nThanking you.\n\nYours obediently,\nName: {studentName}\nClass: {className}\nRoll No: {rollNo}`,
+                bonafide: `To,\n{principal},\n{schoolName},\n{city}\n\nDate: {date}\n\nSubject: Application for Bonafide Certificate.\n\nRespected Sir/Madam,\n\nWith due respect, I state that I am {studentName}, studying in class {className} of your esteemed institution. My roll number is {rollNo}.\n\nI require a Bonafide Certificate for the purpose of {reasonFallbackBonafide}. \n\nTherefore, I request you to kindly issue a Bonafide Certificate in my name as early as possible. I shall be highly obliged.\n\nThanking you.\n\nYours obediently,\nName: {studentName}\nClass: {className}\nRoll No: {rollNo}\nParent's Name: {parentName}`
+            },
+            hi: {
+                leave: `सेवा में,\n{principal},\n{schoolName},\n{city}\n\nदिनांक: {date}\n\nविषय: अवकाश हेतु प्रार्थना पत्र।\n\nमहोदय/महोदया,\n\nसविनय निवेदन है कि मैं {studentName}, आपके विद्यालय में कक्षा {className} का छात्र/छात्रा हूँ। {reasonFallbackHi}। इस कारण मैं विद्यालय आने में असमर्थ हूँ।\n\nअतः आपसे विनम्र निवेदन है कि मुझे {days} दिन(नों) का अवकाश प्रदान करने की कृपा करें। इसके लिए मैं आपका आभारी रहूँगा/रहूँगी।\n\nधन्यवाद।\n\nआपका आज्ञाकारी शिष्य/शिष्या,\nनाम: {studentName}\nकक्षा: {className}\nअनुक्रमांक: {rollNo}\nअभिभावक के हस्ताक्षर: _________________`,
+                sick: `सेवा में,\n{principal},\n{schoolName},\n{city}\n\nदिनांक: {date}\n\nविषय: बीमारी के कारण अवकाश हेतु प्रार्थना पत्र।\n\nमहोदय/महोदया,\n\nसविनय निवेदन है कि मैं आपके विद्यालय में कक्षा {className} का छात्र/छात्रा हूँ। मुझे कल रात से {reasonFallbackSickHi} हो गया है। डॉक्टर ने मुझे आराम करने की सलाह दी है, जिसके कारण मैं विद्यालय में उपस्थित नहीं हो सकता/सकती।\n\nअतः आपसे निवेदन है कि मुझे {days} दिन(नों) का अवकाश प्रदान करने की कृपा करें। मैं आपका अत्यंत आभारी रहूँगा/रहूँगी।\n\nधन्यवाद।\n\nआपका आज्ञाकारी शिष्य/शिष्या,\nनाम: {studentName}\nकक्षा: {className}\nअनुक्रमांक: {rollNo}\nअभिभावक के हस्ताक्षर: _________________`,
+                fee: `सेवा में,\n{principal},\n{schoolName},\n{city}\n\nदिनांक: {date}\n\nविषय: फीस माफी हेतु प्रार्थना पत्र।\n\nमहोदय/महोदया,\n\nसविनय निवेदन है कि मैं {studentName}, आपके विद्यालय की कक्षा {className} का छात्र/छात्रा हूँ। मेरे पिता जी की मासिक आय बहुत कम है और परिवार में सदस्यों की संख्या अधिक है। {reasonFallbackHi}। इस कारण वे मेरी विद्यालय की फीस भरने में असमर्थ हैं।\n\nमैं अपनी कक्षा का एक मेधावी छात्र/छात्रा हूँ और अपनी पढ़ाई जारी रखना चाहता/चाहती हूँ। \n\nअतः आपसे प्रार्थना है कि कृपया मेरी पूरी फीस माफ़ करने की कृपा करें, जिससे मैं अपनी पढ़ाई सुचारू रूप से जारी रख सकूँ। मैं आपका सदा आभारी रहूँगा/रहूँगी।\n\nधन्यवाद।\n\nआपका आज्ञाकारी शिष्य/शिष्या,\nनाम: {studentName}\nकक्षा: {className}\nअनुक्रमांक: {rollNo}\nपिता का नाम: {parentName}`,
+                tc: `सेवा में,\n{principal},\n{schoolName},\n{city}\n\nदिनांक: {date}\n\nविषय: स्थानांतरण प्रमाण पत्र (TC) हेतु प्रार्थना पत्र।\n\nमहोदय/महोदया,\n\nसविनय निवेदन है कि मैं {studentName}, आपके विद्यालय की कक्षा {className} का छात्र/छात्रा हूँ। मेरे पिता जी का स्थानांतरण (ट्रांसफर) दूसरे शहर में हो गया है। {reasonFallbackHi}। मेरा पूरा परिवार वहाँ जा रहा है, जिसके कारण मैं यहाँ अपनी आगे की पढ़ाई जारी नहीं रख पाऊँगा/पाऊँगी।\n\nमैंने विद्यालय का सारा बकाया शुल्क जमा कर दिया है और पुस्तकालय की किताबें भी लौटा दी हैं।\n\nअतः आपसे निवेदन है कि कृपया मुझे मेरा स्थानांतरण प्रमाण पत्र (टी.सी.) शीघ्र प्रदान करने की कृपा करें, ताकि मैं वहाँ किसी नए विद्यालय में प्रवेश ले सकूँ।\n\nधन्यवाद।\n\nआपका आज्ञाकारी शिष्य/शिष्या,\nनाम: {studentName}\nकक्षा: {className}\nअनुक्रमांक: {rollNo}\nअभिभावक के हस्ताक्षर: _________________`,
+                character: `सेवा में,\n{principal},\n{schoolName},\n{city}\n\nदिनांक: {date}\n\nविषय: चरित्र प्रमाण पत्र हेतु प्रार्थना पत्र।\n\nमहोदय/महोदया,\n\nसविनय निवेदन है कि मैं {studentName}, आपके विद्यालय का एक नियमित छात्र/छात्रा रहा/रही हूँ और मैंने कक्षा {className} अच्छे अंकों से उत्तीर्ण की है। \n\nमुझे आगे की पढ़ाई के लिए दूसरे संस्थान में प्रवेश लेना है, जिसके लिए मुझे चरित्र प्रमाण पत्र की आवश्यकता है। {reasonFallbackHi}। विद्यालय में मेरे अध्ययन काल के दौरान मेरा आचरण हमेशा अच्छा रहा है।\n\nअतः आपसे विनम्र निवेदन है कि मुझे मेरा चरित्र प्रमाण पत्र प्रदान करने की कृपा करें। मैं आपका अत्यंत आभारी रहूँगा/रहूँगी।\n\nधन्यवाद।\n\nआपका आज्ञाकारी शिष्य/शिष्या,\nनाम: {studentName}\nकक्षा: {className}\nअनुक्रमांक: {rollNo}`,
+                bonafide: `सेवा में,\n{principal},\n{schoolName},\n{city}\n\nदिनांक: {date}\n\nविषय: बोनाफाइड (मूल निवासी/वास्तविक) प्रमाण पत्र हेतु प्रार्थना पत्र।\n\nमहोदय/महोदया,\n\nसविनय निवेदन है कि मैं {studentName}, आपके प्रतिष्ठित विद्यालय में कक्षा {className} का नियमित छात्र/छात्रा हूँ। मेरा अनुक्रमांक {rollNo} है।\n\nमुझे {reasonFallbackBonafideHi} के कार्य हेतु बोनाफाइड प्रमाण पत्र की आवश्यकता है।\n\nअतः आपसे विनम्र निवेदन है कि मेरे नाम पर एक बोनाफाइड प्रमाण पत्र शीघ्र जारी करने की कृपा करें। मैं आपका सदा आभारी रहूँगा/रहूँगी।\n\nधन्यवाद।\n\nआपका आज्ञाकारी शिष्य/शिष्या,\nनाम: {studentName}\nकक्षा: {className}\nअनुक्रमांक: {rollNo}\nपिता का नाम: {parentName}`
+            }
+        };
+
+        const modal = document.getElementById('customModal');
+        
+        function showModal(type, title, desc, onConfirm) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            
+            const iconWrap = document.getElementById('modalIcon');
+            const btnWrap = document.getElementById('modalBtns');
+            
+            if(type === 'warning') {
+                iconWrap.innerHTML = '<i class="fa-solid fa-triangle-exclamation warning"></i>';
+                btnWrap.innerHTML = `
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-danger" id="confirmBtn">Yes, Clear it</button>
+                `;
+                document.getElementById('confirmBtn').onclick = () => { onConfirm(); closeModal(); };
+            } else if(type === 'success') {
+                iconWrap.innerHTML = '<i class="fa-solid fa-circle-check success"></i>';
+                btnWrap.innerHTML = `<button class="btn" style="width: 100%;" onclick="closeModal()">Great!</button>`;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+
+            const savedData = JSON.parse(localStorage.getItem('schoolAppGenData'));
+            if(savedData) {
+                document.getElementById('schoolName').value = savedData.schoolName || '';
+                document.getElementById('city').value = savedData.city || '';
+                document.getElementById('studentName').value = savedData.studentName || '';
+                document.getElementById('className').value = savedData.className || '';
+                document.getElementById('rollNo').value = savedData.rollNo || '';
+                document.getElementById('parentName').value = savedData.parentName || '';
+                document.getElementById('principal').value = savedData.principal || 'The Principal';
+            }
+
+            document.getElementById('appType').addEventListener('change', function() {
+                const type = this.value;
+                const daysGroup = document.getElementById('daysGroup');
+                const parentGroup = document.getElementById('parentGroup');
+                
+                if(type === 'leave' || type === 'sick') {
+                    daysGroup.style.display = 'flex';
+                    document.getElementById('days').required = true;
+                } else {
+                    daysGroup.style.display = 'none';
+                    document.getElementById('days').required = false;
+                    document.getElementById('days').value = '';
+                }
+
+                if(type === 'fee' || type === 'bonafide') {
+                    parentGroup.style.display = 'flex';
+                    document.getElementById('parentName').required = true;
+                } else {
+                    parentGroup.style.display = 'none';
+                    document.getElementById('parentName').required = false;
+                }
+            });
+            
+            document.getElementById('appType').dispatchEvent(new Event('change'));
+        });
+
+        function confirmReset() {
+            showModal('warning', 'Clear All Form Data?', 'Are you sure you want to clear everything? This action cannot be undone.', () => {
+                document.getElementById('appForm').reset();
+                localStorage.removeItem('schoolAppGenData');
+                document.getElementById('output-section').style.display = 'none';
+                
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('date').value = today;
+                document.getElementById('principal').value = 'The Principal';
+                document.getElementById('appType').dispatchEvent(new Event('change'));
+            });
+        }
+
+        document.getElementById('appForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                appType: document.getElementById('appType').value,
+                lang: document.getElementById('language').value,
+                date: document.getElementById('date').value,
+                schoolName: document.getElementById('schoolName').value,
+                city: document.getElementById('city').value || '[City Name]',
+                principal: document.getElementById('principal').value || 'The Principal',
+                studentName: document.getElementById('studentName').value,
+                className: document.getElementById('className').value,
+                rollNo: document.getElementById('rollNo').value,
+                parentName: document.getElementById('parentName').value || '[Parent Name]',
+                days: document.getElementById('days').value || '1',
+                reason: document.getElementById('reason').value.trim()
+            };
+
+            localStorage.setItem('schoolAppGenData', JSON.stringify({
+                schoolName: data.schoolName,
+                city: data.city,
+                studentName: data.studentName,
+                className: data.className,
+                rollNo: data.rollNo,
+                parentName: data.parentName,
+                principal: data.principal
+            }));
+
+            let reasonFallback = data.reason ? `The reason is: ${data.reason}` : "I have some urgent piece of work at home";
+            let reasonFallbackSick = data.reason ? data.reason : "high fever";
+            let reasonFallbackBonafide = data.reason ? data.reason : "scholarship application / official record";
+            
+            let reasonFallbackHi = data.reason ? `कारण: ${data.reason}` : "मुझे घर पर एक अति आवश्यक कार्य है";
+            let reasonFallbackSickHi = data.reason ? data.reason : "तेज़ बुखार";
+            let reasonFallbackBonafideHi = data.reason ? data.reason : "छात्रवृत्ति / आधिकारिक कार्य";
+
+            if(data.lang === 'hi' && data.principal === 'The Principal') data.principal = 'श्रीमान प्रधानाचार्य महोदय';
+
+            let template = templates[data.lang][data.appType];
+
+            let generatedText = template
+                .replace(/{principal}/g, data.principal)
+                .replace(/{schoolName}/g, data.schoolName)
+                .replace(/{city}/g, data.city)
+                .replace(/{date}/g, formatDate(data.date, data.lang))
+                .replace(/{studentName}/g, data.studentName)
+                .replace(/{className}/g, data.className)
+                .replace(/{rollNo}/g, data.rollNo)
+                .replace(/{parentName}/g, data.parentName)
+                .replace(/{days}/g, data.days)
+                .replace(/{reasonFallback}/g, reasonFallback)
+                .replace(/{reasonFallbackSick}/g, reasonFallbackSick)
+                .replace(/{reasonFallbackBonafide}/g, reasonFallbackBonafide)
+                .replace(/{reasonFallbackHi}/g, reasonFallbackHi)
+                .replace(/{reasonFallbackSickHi}/g, reasonFallbackSickHi)
+                .replace(/{reasonFallbackBonafideHi}/g, reasonFallbackBonafideHi);
+
+            const outputSection = document.getElementById('output-section');
+            const previewBox = document.getElementById('preview-box');
+            
+            previewBox.textContent = generatedText;
+            
+            // Re-trigger animation
+            outputSection.style.display = 'block';
+            outputSection.classList.remove('animate-up');
+            void outputSection.offsetWidth; // trigger reflow
+            outputSection.classList.add('animate-up');
+            
+            setTimeout(() => {
+                outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        });
+
+        function formatDate(dateStr, lang) {
+            if(!dateStr) return '';
+            const d = new Date(dateStr);
+            if(lang === 'hi') {
+                return `${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}`;
+            }
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function copyText() {
+            const text = document.getElementById('preview-box').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showModal('success', 'Copied to Clipboard!', 'You can now paste your application anywhere.', null);
+            }).catch(err => {
+                alert('Failed to copy. Please select and copy manually.');
+            });
+        }
+
+        function downloadTxt() {
+            const text = document.getElementById('preview-box').textContent;
+            const appType = document.getElementById('appType').value;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Application_${appType}.txt`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
